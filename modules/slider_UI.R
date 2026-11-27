@@ -291,8 +291,13 @@ pesticide_risk_sliders <- function(id) {
   tagList(
     
     selectInput(NS(id,"insect_choice"), "Choose insect species:",
-                choices =list.dirs('datasets/pesticide_risk_to_insects/data',
-                                   full.names = FALSE, recursive = FALSE),
+                choices =list.files(
+                  "datasets/pesticide_risk_to_insects",
+                  full.names = FALSE,
+                  recursive = FALSE
+                ) |>
+                  str_extract("^[^_]+") |>
+                  unique(),
                  selected = 'honeybees'
     ),
     
